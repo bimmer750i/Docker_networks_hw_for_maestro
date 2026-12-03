@@ -22,6 +22,11 @@
 В отчёте покажи:
 - Какие сети создал и кого куда подключил
 
+semio@semio-HYM-WXX:~/Desktop/docker_network_homework$ docker network ls | grep xrenovation
+b2a3243e1ded   xrenovation_backend_back_net    bridge    local
+06b005b77e32   xrenovation_backend_front_net   bridge    local
+
+
 0.1  Все в compose
 
 - docker network inspect обеих сетей
@@ -161,6 +166,7 @@
 1) Если Сэр Данил не возражает, то воспользуюсь своим сетапом со своим сраненьким бэкендом и модифицирую его
 - Сделаю немного не по шаблону, но покажу суть
 
+
 1.1 FRONTEND -> BACKEND 
 
 (.venv) semio@semio-HYM-WXX:~/PycharmProjects/xrenovation_backend$ docker exec -it xrenovation_nginx ping backend
@@ -198,3 +204,13 @@ PING db (172.23.0.2): 56 data bytes
 --- db ping statistics ---
 2 packets transmitted, 2 packets received, 0% packet loss
 round-trip min/avg/max = 0.081/0.114/0.148 ms
+
+
+1.5 Попробуем достучаться по IP из фронтенда (ну да, пошел я нахер)
+
+(.venv) semio@semio-HYM-WXX:~/PycharmProjects/xrenovation_backend$ docker exec -it xrenovation_nginx /bin/sh
+/ # nc -zv -w 10 172.23.0.2 5432
+nc: 172.23.0.2 (172.23.0.2:5432): Operation timed out
+/ # nc -zv -w 10 db 5432
+nc: bad address 'db'
+
